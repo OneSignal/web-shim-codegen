@@ -75,12 +75,15 @@ if ! tar zxf "$TAR_FILE" -C "$TARGET_DIR" --strip-components="${STRIP_COMPONENTS
   exit 1
 fi
 
-if [ -n "$TARGET_PACKAGE_VERSION" ] && [ -f "$TARGET_DIR/package.json" ]; then
+# The Angular build writes package.json with no newline at the end of the file
+if [ -f "$TARGET_DIR/package.json" ]; then
   node -e '
     const fs = require("fs");
     const [file, version] = process.argv.slice(1);
-    const json = fs.readFileSync(file, "utf8");
-    fs.writeFileSync(file, json.replace(/"version":\s*"[^"]*"/, `"version": "${version}"`));
+    let json = fs.readFileSync(file, "utf8");
+    if (version) json = json.replace(/"version":\s*"[^"]*"/, `"version": "${version}"`);
+    if (!json.endsWith("\n")) json += "\n";
+    fs.writeFileSync(file, json);
   ' "$TARGET_DIR/package.json" "$TARGET_PACKAGE_VERSION"
 fi
 
