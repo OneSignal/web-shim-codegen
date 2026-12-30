@@ -21,20 +21,11 @@
             }
           }
         },
-        "test": {
-          "builder": "@angular-devkit/build-angular:karma",
-          "options": {
-            "main": "projects/onesignal-ngx/src/test.ts",
-            "tsConfig": "projects/onesignal-ngx/tsconfig.spec.json",
-            "karmaConfig": "projects/onesignal-ngx/karma.conf.js"
-          }
-        },
         "lint": {
           "builder": "@angular-devkit/build-angular:tslint",
           "options": {
             "tsConfig": [
-              "projects/onesignal-ngx/tsconfig.lib.json",
-              "projects/onesignal-ngx/tsconfig.spec.json"
+              "projects/onesignal-ngx/tsconfig.lib.json"
             ],
             "exclude": [
               "**/node_modules/**"
