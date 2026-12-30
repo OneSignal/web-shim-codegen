@@ -44,6 +44,11 @@ jobs:
         with:
           languages: ${{ matrix.language }}
           build-mode: ${{ matrix.build-mode }}
+          # A partial class body, not valid TypeScript on its own. The generated
+          # Angular service that contains it is still scanned.
+          config: |
+            paths-ignore:
+              - src/snippets/angular/support.ts
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4
